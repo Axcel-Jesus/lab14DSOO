@@ -1,0 +1,55 @@
+Territorio: Playa
+
+Equipo 1 (activos): 5
+Equipo 2 (activos): 4
+
+
+Equipo 1
+lancero1X5 con vida: 5
+lancero5X9 con vida: 2
+lancero6X5 con vida: 3
+lancero8X2 con vida: 1
+lancero8X10 con vida: 3
+
+
+Equipo 2
+espadachin4X10 con vida: 5
+espadachin5X8 con vida: 1
+espadachin6X2 con vida: 1
+arquero9X5 con vida: 1
+
+
+
+================== CONFIGURACIÓN DETALLADA ==================
+
+Territorio: Playa
+
+Equipo 1: 5
+
+Equipo 2: 4
+
+El soldado con mas vida del equipo 1 es: lancero1X5 con 5 de vida
+
+El soldado con mas vida del equipo 2 es: espadachin4X10 con 5 de vida
+
+El equipo 1 tiene un promedio de vida de: 2.8
+
+El equipo 2 tiene un promedio de vida de: 2.0
+
+
+Ranking de soldados del equipo 1
+1. lancero1X5 con vida: 5
+2. lancero5X9 con vida: 2
+3. lancero6X5 con vida: 3
+4. lancero8X2 con vida: 1
+5. lancero8X10 con vida: 3
+
+
+Ranking de soldados del equipo 2
+1. espadachin4X10 con vida: 5
+2. espadachin5X8 con vida: 1
+3. espadachin6X2 con vida: 1
+4. arquero9X5 con vida: 1
+
+Probabilidad de ganar: 63.0%del que ganará el equipo 1
+Probabilidad de ganar: 36.0%del que ganará el equipo 2

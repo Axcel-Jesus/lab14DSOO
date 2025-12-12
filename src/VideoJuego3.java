@@ -1,7 +1,4 @@
 import java.util.ArrayList;
-import java.util.Random;
-import java.util.Scanner;
-import javax.swing.*;
 public class VideoJuego3{
     public static void main(String[] args) {
     // Se va a videoview
@@ -60,22 +57,22 @@ public class VideoJuego3{
     public static String RankingDeSoldadosDeEquipo(mapa mapa, int equipo){
         String mensaje = "";
         ArrayList<soldado> lista = new ArrayList<soldado>();
+        
         for(int i = 0; i < 10; i++){
             for(int j = 0; j < 10; j++){
-                if(mapa.get(i,j).isActivo() == true){
+                if(mapa.get(i,j).isActivo()){
                     if(mapa.get(i,j).getEquipo() == equipo){
                         lista.add(mapa.get(i,j));
                     }
                 }
             }
         }
-        int cambios=1;
-        while (cambios==0) { 
+        int cambios = 1;
+        while (cambios != 0) {
             cambios = 0;
-            // Ordenar
+        
             for (int i = 0; i < lista.size() - 1; i++) {
                 if (lista.get(i).getVida() < lista.get(i + 1).getVida()) {
-                    // intercambiar
                     soldado aux = lista.get(i);
                     lista.set(i, lista.get(i + 1));
                     lista.set(i + 1, aux);
@@ -85,14 +82,51 @@ public class VideoJuego3{
         }
         
         int posicion = 1;
-        mensaje += "\n";
-        mensaje += "Ranking de soldados del equipo " + equipo + "\n";
+        mensaje += "\nRanking de soldados del equipo " + equipo + "\n";
         for(int i = 0; i < lista.size(); i++){
             mensaje+=posicion + ". " + lista.get(i).getNombre() + " con vida: " + lista.get(i).getVida() + "\n";
             posicion++;
         }
         return mensaje;
     }
+
+    public static String probabilidadVictoria(mapa mapa){
+        int cantidadvida1 = 0;
+        int cantidadvida2 = 0;
+        for(int i = 0; i < 10; i++){
+            for(int j = 0; j < 10; j++){
+                if(mapa.get(i,j).isActivo() == true){
+                    if(mapa.get(i,j).getEquipo() == 1){
+                        cantidadvida1+=mapa.get(i,j).getVida();
+                    }else if(mapa.get(i,j).getEquipo() == 2){
+                        cantidadvida2+=mapa.get(i,j).getVida();
+                    }
+                }
+            }
+        }
+        double probabilidad1 = cantidadvida1*100/(cantidadvida1+cantidadvida2);
+        String texto="";
+        texto+="Probabilidad de ganar: " + probabilidad1 + "%"+"del que ganará el equipo 1";
+        double probabilidad2 = cantidadvida2*100/(cantidadvida1+cantidadvida2);
+        texto+="\nProbabilidad de ganar: " + probabilidad2 + "%"+"del que ganará el equipo 2";
+        return texto;
+    }
+    public static ArrayList<soldado> RankingGeneral(mapa mapa) {
+        ArrayList<soldado> lista = new ArrayList<>();
+        // Recorrer todo el tablero 10x10
+        for (int i = 0; i < 10; i++) {
+            for (int j = 0; j < 10; j++) {
+                soldado s = mapa.get(i, j);
+                if (s != null && s.isActivo()) {
+                    lista.add(s);
+                }
+            }
+        }
+        // Ordenar por vida descendente
+        lista.sort((a, b) -> b.getVida() - a.getVida());
+        return lista;
+}
+
 }
 
 /*   public static int VerificarEspacio(mapa mapa, int fila, int columna, int movimiento){

@@ -3,13 +3,14 @@ import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.util.ArrayList;
 import javax.swing.*;
 public class videoview {
     private JFrame ventana;
     private JPanel contentPane;
     private JTextArea infoArea;
     private JScrollPane infoScroll;
-    private JMenuItem nuevo, guardar, abrir, salir, mostrar, sobre;
+    private JMenuItem nuevo,guardarlog,abrirlog, guardar, guardarRanking, guardarConfiguracion, abrir, salir, mostrar, sobre;
 
     public JFrame getVentana() { return ventana; }
     public JMenuItem getNuevo() { return nuevo; }
@@ -18,6 +19,12 @@ public class videoview {
     public JMenuItem getSalir() { return salir; }
     public JMenuItem getMostrar() { return mostrar; }
     public JMenuItem getSobre() { return sobre; }
+    public JMenuItem getGuardarlog() { return guardarlog; }
+    public JMenuItem getAbrirlog() { return abrirlog; }
+    public JMenuItem getGuardarConfiguracion() { return guardarConfiguracion; }
+    public JMenuItem getGuardarRanking() { return guardarRanking; }
+    public JTextArea getInfoArea() { return infoArea; }
+
 
     public videoview() {
         ventana = new JFrame("Juego de Videojuego 3 - Viewer");
@@ -38,9 +45,17 @@ public class videoview {
         salir = new JMenuItem("Salir");
         guardar = new JMenuItem("Guardar");
         abrir = new JMenuItem("Abrir");
+        guardarlog = new JMenuItem("Guardar log");
+        abrirlog = new JMenuItem("Abrir log");
+        guardarConfiguracion = new JMenuItem("Guardar configuración");
+        guardarRanking = new JMenuItem("Guardar ranking");
         Archivo.add(nuevo);
+        Archivo.add(guardarlog);
+        Archivo.add(abrirlog);
         Archivo.add(abrir);
         Archivo.add(guardar);
+        Archivo.add(guardarConfiguracion);
+        Archivo.add(guardarRanking);
         Archivo.add(salir);
 
         mostrar = new JMenuItem("Mostrar consola");
@@ -68,7 +83,6 @@ public class videoview {
 
         ventana.setVisible(true);
     }
-
     public void limpiarCentro() {
         contentPane.removeAll();
         contentPane.add(infoScroll, BorderLayout.EAST);
@@ -219,6 +233,27 @@ public class videoview {
         m.setEquipo2(equipo2Count);
         entrada.close();
         return m;
+    }
+    public static void writeLog(ArrayList<String> log) throws Exception {
+        try (DataOutputStream salida = new DataOutputStream(new FileOutputStream("log.bin"))) {
+            // Guardar info del mapa
+            salida.writeInt(log.size());
+            for (String s : log) {
+                salida.writeUTF(s);
+            }
+        }
+    }
+    public static ArrayList<String> readLog() throws Exception {
+        DataInputStream entrada = new DataInputStream(new FileInputStream("log.bin"));
+
+        // Leer info del mapa
+        int logSize = entrada.readInt();
+        ArrayList<String> log = new ArrayList<>();
+        for (int i = 0; i < logSize; i++) {
+            log.add(entrada.readUTF());
+        }
+        entrada.close();
+        return log;
     }
 }
 
